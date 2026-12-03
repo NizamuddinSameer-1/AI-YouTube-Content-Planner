@@ -198,7 +198,7 @@ st.markdown("""
 # ── SESSION STATE INIT ───────────────────────────────────────────────────────
 
 _defaults = {
-    "api_key": "", "model_name": "gemini-3.5-flash", "topic": "", "niche": "Education",
+    "api_key": "", "model_name": "gemini-3.5-flash-lite", "topic": "", "niche": "Education",
     "target_audience": "Global", "video_format": "Long-form (10m+)",
     "tone": "High Energy", "content_plan": None,
     "script_data": None, "generation_done": False,
@@ -232,7 +232,7 @@ with st.sidebar:
     if api_key:
         os.environ["GOOGLE_API_KEY"] = api_key
 
-    model_opts = ["gemini-3.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+    model_opts = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
     m_idx = model_opts.index(st.session_state.model_name) if st.session_state.model_name in model_opts else 0
     selected_model = st.selectbox("🤖 AI MODEL", model_opts, index=m_idx)
     st.session_state.model_name = selected_model
@@ -427,7 +427,7 @@ DEMO_SCRIPT = ScriptOutline(
 # ── HELPERS ──────────────────────────────────────────────────────────────────
 
 def build_llm(key: str) -> ChatGoogleGenerativeAI:
-    model_name = st.session_state.get("model_name", "gemini-3.5-flash")
+    model_name = st.session_state.get("model_name", "gemini-3.5-flash-lite")
     return ChatGoogleGenerativeAI(
         model=model_name,
         google_api_key=key,
